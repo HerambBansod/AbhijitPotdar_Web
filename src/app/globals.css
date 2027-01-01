@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #ece6da;
+  --color-sheet: #f5f1e9;
+  --color-ink: #1b2a41;
+  --color-soft: #4f5b73;
+  --color-red: #c92d25;
+  --color-cream: #fff4e2;
+  --color-line: rgb(27 42 65 / 0.28);
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-mono: var(--font-plex), ui-monospace, monospace;
+  --spacing-pad: clamp(20px, 4.4vw, 72px);
+  --spacing-section: clamp(88px, 11vw, 176px);
+}
+
+@layer base {
+  html { background: var(--color-paper); scroll-padding-top: 96px; }
+  body { color: var(--color-ink); font-size: clamp(16px, 1.15vw, 18px); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--color-red); color: #fff; }
+  :focus-visible { outline: 3px solid var(--color-red); outline-offset: 4px; }
+  button, summary { cursor: pointer; }
+}
+
+@utility display {
+  font-weight: 640; font-stretch: 78%; line-height: 0.94; letter-spacing: -0.022em; text-wrap: balance;
+}
+@utility condensed { font-stretch: 84%; font-weight: 560; line-height: 1.15; }
+@utility t-page { font-size: clamp(46px, 7.4vw, 124px); }
+@utility t-section { font-size: clamp(36px, 5.2vw, 84px); }
+@utility t-row { font-size: clamp(21px, 2.1vw, 34px); }
+@utility note { font: 400 14px/1.45 var(--font-mono); color: var(--color-soft); }
+@utility underlined {
+  font-weight: 620; text-decoration: underline; text-decoration-color: var(--color-red); text-decoration-thickness: 2px; text-underline-offset: 6px;
+  &:hover { text-decoration-thickness: 4px; }
+}
+
+/* One house picture rising over the last, from the ground up. --v is set from the scroll. */
+@utility rise {
+  --m: linear-gradient(to top, #000 calc(var(--v, 0%) - 14%), transparent var(--v, 0%));
+  -webkit-mask-image: var(--m); mask-image: var(--m);
+}
+
+/* Photos uncover from below as they scroll in. Browsers without scroll timelines just show them. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .uncover { animation: uncover linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+}
+@keyframes uncover { from { clip-path: inset(38% 0 0 0); } to { clip-path: inset(0); } }
+
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
+
+/* Registered so the rising edge can be animated with a CSS transition. */
+@property --v { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
